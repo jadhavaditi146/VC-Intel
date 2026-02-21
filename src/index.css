@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================= */
+/* DARK THEME AS DEFAULT SYSTEM */
+/* ============================= */
+
+@layer base {
+
+  :root {
+    --background: 222 28% 8%;
+    --foreground: 213 20% 92%;
+
+    --card: 222 24% 11%;
+    --card-foreground: 213 20% 92%;
+
+    --popover: 222 24% 10%;
+    --popover-foreground: 213 20% 92%;
+
+    --primary: 211 100% 60%;
+    --primary-foreground: 222 28% 8%;
+
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 213 20% 80%;
+
+    --muted: 222 20% 14%;
+    --muted-foreground: 213 15% 52%;
+
+    --border: 222 18% 18%;
+    --input: 222 18% 16%;
+
+    --surface-1: 222 24% 11%;
+    --surface-2: 222 20% 14%;
+    --surface-3: 222 18% 18%;
+
+    --sidebar-background: 222 30% 7%;
+    --sidebar-foreground: 213 15% 70%;
+    --sidebar-accent: 222 22% 13%;
+    --sidebar-border: 222 20% 13%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Apply base styles */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== FIX INPUT LIGHT ISSUE ===== */
+  input,
+  select,
+  textarea {
+    background-color: hsl(var(--surface-2));
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* ============================= */
+/* UTILITIES */
+/* ============================= */
+
+@layer utilities {
+
+  .surface-1 { background-color: hsl(var(--surface-1)); }
+  .surface-2 { background-color: hsl(var(--surface-2)); }
+  .surface-3 { background-color: hsl(var(--surface-3)); }
+
+  .gradient-brand {
+    background: linear-gradient(135deg, hsl(211 100% 60%), hsl(258 70% 65%));
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
