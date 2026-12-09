@@ -1,73 +1,140 @@
-# Welcome to your Lovable project
+# VC Intel
 
-## Project info
+VC Intel is a venture capital intelligence dashboard designed to help users explore early-stage companies, review company-level information, monitor business signals, and organize potential investment opportunities.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+The application brings company discovery, signal scoring, saved searches, curated lists, notes, and company enrichment into one interface.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- Portfolio-style overview: View tracked-company metrics, top companies by signal score, and recent company signals from the dashboard.
+- Company discovery: Browse and search the company directory by company name, description, sector, location, and tags.
+- Filtering and sorting: Narrow the directory by funding stage and sector, then sort by company name, signal score, team size, team growth, funding raised, or founding year.
+- Company profiles: Review company descriptions, website, headquarters, founding year, funding stage, team size, growth, investors, founders, tags, and available activity signals.
+- Company signals: Explore signals such as hiring activity, blog posts, changelog updates, press coverage, funding, partnerships, and product launches. Signals are marked by strength (hot, warm, or cool).
+- Signal scoring: Use the displayed 0–100 signal score to compare companies in the sample dataset.
+- Saved companies and curated lists: Save companies and group them into custom lists for later review.
+- Saved searches: Save search queries and filters, then revisit or run those searches again.
+- Notes: Add and manage company-specific research notes.
+- Company enrichment demo: View a structured enrichment summary, keywords, and detected-signal examples for a company.
+- CSV export: Export company search results or the companies in a selected list.
+- Alerts and settings: View local notifications, mark alerts as read, and manage basic profile preferences.
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 18, TypeScript |
+| Build tool | Vite |
+| UI components | shadcn/ui, Radix UI |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| Data visualization | Recharts |
+| Forms and validation | React Hook Form, Zod |
+| Icons | Lucide React |
+| Client-side data | Browser localStorage |
+| Testing | Vitest, Testing Library |
 
-Changes made via Lovable will be committed automatically to this repo.
+## Getting Started
 
-**Use your preferred IDE**
+### Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- [Node.js](https://nodejs.org/) (LTS version recommended)
+- npm (included with Node.js)
+- Git
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Installation
 
-Follow these steps:
+1. Clone the repository:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+   ```bash
+   git clone https://github.com/jadhavaditi146/VC-Intel.git
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Open the project directory:
 
-# Step 3: Install the necessary dependencies.
-npm i
+   ```bash
+   cd VC-Intel
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in the terminal. Vite commonly serves the app at `http://localhost:5173`.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create an optimized production build. |
+| `npm run build:dev` | Create a development-mode build. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npm test` | Run the test suite once with Vitest. |
+| `npm run test:watch` | Run Vitest in watch mode. |
+
+## Project Structure
+
+```text
+VC-Intel/
+├── public/                 # Static public assets
+├── src/
+│   ├── components/         # Shared layout, navigation, search and UI components
+│   ├── data/               # Company and signal sample data
+│   ├── hooks/              # Reusable React hooks
+│   ├── lib/                # Browser storage, enrichment and utility logic
+│   ├── pages/              # Overview, companies, profiles, lists, saved searches, alerts and settings
+│   ├── test/               # Test setup and test files
+│   ├── types/              # TypeScript types
+│   ├── App.tsx              # Application routes and providers
+│   └── main.tsx             # Application entry point
+├── index.html
+├── package.json
+├── tailwind.config.ts
+├── tsconfig*.json
+├── vite.config.ts
+└── vitest.config.ts
 ```
 
-**Edit a file directly in GitHub**
+## Data and Implementation Notes
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+VC Intel is currently a frontend prototype. The repository uses a predefined sample company dataset in `src/data/companies.ts`; company records and signals are not currently loaded from a live venture-capital data provider.
 
-**Use GitHub Codespaces**
+User-created notes, lists, saved searches, saved companies, and enrichment results are stored in the browser's `localStorage`. This means the data is specific to the browser and device where the app is used; it is not synchronized across users or devices.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The company enrichment flow in `src/lib/enrich.ts` currently returns simulated example data after a short delay. It is structured as a placeholder for a future backend/API integration and does not currently perform live website scraping or AI-powered research. Likewise, the alerts screen displays locally stored notifications rather than a live monitoring or notification service.
 
-## What technologies are used for this project?
+These implementation boundaries are worth keeping in mind when evaluating the current prototype or planning production deployment.
 
-This project is built with:
+## Production Build
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Create the production bundle with:
 
-## How can I deploy this project?
+```bash
+npm run build
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Vite writes the generated files to the `dist/` directory. To preview the production build locally:
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+npm run preview
+```
 
-Yes, you can!
+The `dist/` directory can be deployed to a static hosting platform that supports Vite applications.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Future Enhancements
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Potential next steps include integrating a persistent backend and database, connecting reliable company and funding data sources, implementing real-time signal monitoring, and replacing the simulated enrichment flow with a secure server-side enrichment service.
+
+## License
+
+No license has been specified for this repository yet.
