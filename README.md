@@ -1,5 +1,7 @@
 # VC Intel
 
+Live Demo: https://vc-intel-g75x.vercel.app
+
 VC Intel is a venture capital intelligence dashboard designed to help users explore early-stage companies, review company-level information, monitor business signals, and organize potential investment opportunities.
 
 The application brings company discovery, signal scoring, saved searches, curated lists, notes, and company enrichment into one interface.
